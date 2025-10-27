@@ -1,0 +1,27 @@
+name: Daily Auto Commit
+
+on:
+  schedule:
+    # Runs every day at 10:00 UTC
+    - cron: "0 10 * * *"
+  workflow_dispatch:  # allows manual trigger too
+
+jobs:
+  daily_commit_job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Update file - 21f1003732@ds.study.iitm.ac.in
+        run: |
+          echo "Last run: $(date)" > daily_update.txt
+
+      - name: Commit changes
+        run: |
+          git config --global user.name "GitHub Actions Bot"
+          git config --global user.email "21f1003732@ds.study.iitm.ac.in"
+          git add daily_update.txt
+          git commit -m "Automated daily update: $(date)"
+          git push
+
